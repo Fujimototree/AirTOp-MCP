@@ -1,0 +1,25 @@
+name: 报告问题 · Bug report
+description: 安装、MCP 调用、模型写入、仿真或评估异常
+title: "[Bug] "
+body:
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: Windows、Python、MCP 客户端、AirTOp 完整版本和提交号。只测离线功能可写「离线」。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最短复现步骤
+      description: 哪个工具、哪组脱敏参数触发了问题？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期和实测结果
+      description: 请去掉用户名、本机绝对路径、授权信息、真实航班数据和内部项目内容。
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: 航图与航线纠错 · Route review
+description: 报告错连、漏支、实虚线冲突、限高限速或旁切异常
+title: "[Route] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: 图号、生效日期、跑道和程序名
+      description: 可用虚构代号并注明。请勿上传未获授权的航图。
+    validations:
+      required: true
+  - type: textarea
+    id: route
+    attributes:
+      label: 航段与分支
+      description: 请给出前一点、问题点、下一点，标出实线或 ToLeg，必要时写明高度、速度、单位与适用条件。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 当前输出与期望
+      description: 是读表、拓扑检查、工程写入还是实际轨迹有差异？请附工具名和最小脱敏输入。
+    validations:
+      required: true

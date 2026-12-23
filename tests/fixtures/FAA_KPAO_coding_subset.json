@@ -1,0 +1,31 @@
+{
+  "kind": "published_coding",
+  "source_url": "https://www.faa.gov/aero_docs/acifp/NDBR/2016080526608701025-PAO-NDBR/CA_PALO%20ALTO_RG31_PAO_CORRECTED.pdf",
+  "retrieved": "2026-11-02",
+  "method": "web PDF text extraction; original PDF download unavailable locally",
+  "chart_url": "https://aeronav.faa.gov/d-tpp/2611/09216R31.PDF",
+  "procedure": "KPAO RNAV GPS RWY31; design Amdt2, 2019",
+  "facts": [
+    {
+      "from": "PUDBY",
+      "to": "GIDGY",
+      "leg_type": "TF",
+      "fly_type_at_end": "FO",
+      "distance_nm": 4.6
+    },
+    {
+      "from": "GIDGY",
+      "to": "1400 MSL",
+      "leg_type": "CA",
+      "altitude_ft": 1400
+    },
+    {
+      "from": "1400 MSL",
+      "to": "SJC",
+      "leg_type": "DF",
+      "fly_type_at_end": "FO",
+      "altitude_ft": 3000
+    }
+  ],
+  "scope": "Cross-check of a published coding subset; not a full source parser or blind image-recognition test"
+}

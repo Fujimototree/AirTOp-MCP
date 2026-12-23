@@ -1,0 +1,106 @@
+{
+  "provenance": {
+    "release": "2.3.29B5",
+    "basis": "Header snapshots from previously verified D08 teaching experiment; no new simulation"
+  },
+  "tables": {
+    "Aircraft": {
+      "comments": [
+        "#Header:aircraft-version1.0",
+        "#Registration AircraftTypeAsString NavigationEquipment Airline Comment TaxiAccelerationDecelerationDelay QueueingAccelerationDecelerationDelay InitialRemainingFuel AircraftGroundType CurrentSTAR IsRequestedCTAComplyingWithETAMinMax FirstMissedArrivalRunway TowingAccelerationDecelerationDelay ",
+        "#LineCount=5"
+      ],
+      "source_sha256": "a21c13361b56c358fbebc988e6f34a6ed11dcce498b4257ee27460bb68c91605"
+    },
+    "AircraftType": {
+      "comments": [
+        "#Header:aircrafttype-version1.0",
+        "#Name LinkedNames NormAcceleration MaxAcceleration NormDeceleration MaxDeceleration LiftOffSpeed MaxApproachDeceleration WakeTurbulenceCategory PerformanceCategory ClimbIASList CruiseIASList DescentIASList ClimbRateList DescendRateList TurnRateList MinTouchedDownSpeed MaxTouchedDownSpeed RunwayAcceleration RunwayDecceleration MaxRunwayDeceleration RunwaySecondDeceleration SizeType PushBackSpeed PushBackCorneringSpeed NormTaxiSpeed MaxTaxiSpeed TaxiingAceleration TaxiingDeceleration RunwayRapidExitSpeed CorneringTaxiSpeed JetBlastDistance LandingRollSpeed NormTowingSpeed MaxTowingSpeed TowingAcceleration TowingDeceleration CorneringTowingSpeed GroundEngineFuelConsumption GroundEngineCO2Emission GroundAPUStartDurationBeforeDeparture GroundAPUFuelConsumption GroundAPUCO2Emission MaxNumberOfPassengers ReferenceMass MinMass MaxMass FuelCapacity EngineType NumberOfEngine StartOneEngineTimeDuration EngineWarmUpTimeDuration BeforeTaxiingCheckDuration BeforeTugConnectionOffset TugConnectionDuration TugDisconnectionDuration PushingPullingSwitchDuration GroundTaxiingFuelConsumption RunwayAccelerationFuelConsumption RunwayDecelerationFuelConsumption GroundIdlingFuelConsumption GroundAccelerationFuelConsumption GroundTaxiingCO2Emission RunwayAccelerationCO2Emission RunwayDecelerationCO2Emission GroundIdlingCO2Emission GroundAccelerationCO2Emission InterpolateAccelerations TaxiingAccelerationValuedSpeedList TowingAccelerationValuedSpeedList ",
+        "#LineCount=138     ",
+        "#ClimbIASList[FlightLevel;Min Knt;Norm Knt;Max Knt;Min Mach;Norm Mach;Max Mach;Fuel]",
+        "#CruiseIASList[FlightLevel;Min Knt;Norm Knt;Max Knt;Min Mach;Norm Mach;Max Mach;Fuel]",
+        "#DescentIASList[FlightLevel;Min Knt;Norm Knt;Max Knt;Min Mach;Norm Mach;Max Mach;Fuel]",
+        "#ClimbRateList[FlightLevel;Norm Ft/min;Max Ft/min]",
+        "#DescendRateList[FlightLevel;Norm Ft/min;Max Ft/min]",
+        "#TurnRateList[FlightLevel;Norm deg/sec;Max deg/sec]",
+        "#TaxiingAccelerationValuedSpeedList[Speed;Acceleration]",
+        "#TowingAccelerationValuedSpeedList[Speed;Acceleration]"
+      ],
+      "source_sha256": "364f662f9d4c96117f1c0862c0bd42c86d14da8287e66e0487306c38a91d1a7a"
+    },
+    "FlightPlan": {
+      "comments": [
+        "#Header:flightplan-version1.0",
+        "#Active Callsign Haul Aircraft FlightType Airline ReferenceTime AtWaypoint ReferenceTimeValue VariationType Variation MinVariation MaxVariation OriginInfo DestinationInfo AlternateAirport Comment SecondComment DepartureRunway SID Routing RequestedFlightLevel InitialApproachLeg ArrivalRunway WaypointList DepartureTime EstimatedOffBlockTime EstimatedTimeAtRunwayEntry EstimatedStartTakeOffRollTime EstimatedTakeOffTime EstimatedTaxiingDuration TargetOffBlockTime TargetTakeOffTime TargetLandingTime ArrivalTime NoTowToDepPPIfNotOnPreviousFPArrPP DepartureParkingPosition DepartureRunwayEntry ArrivalParkingPosition ArrivalLongTermParkingPosition DepartureLongTermParkingPosition RouteProfile AirspaceProfile MergedProfile FlightStatus NumberOfTouchAndGo DCBExemptionStatus LatestPossibleArrivalTime EarliestPossibleArrivalTime EstimatedFuelBurn NumberOfPassengers CheckInDesk DepartureGate ArrivalGate ArrivalStandOffPosition EstimatedEngineClearanceDuration ParkingPositionAvailableWithin MaxStandOffPositionDuration MinimumRequiredFuelAtStartup InitialTransponderCode AddressData BusPassengerUnloadPoint BusPassengerLoadPoint BaggageTractorUnloadPoint BaggageTractorPassengerLoadPoint ARESList MilitaryAircraftList ImposedSpeed ImposedRFL DeIcingStation LastAMANPlannedTime LastAMANSequenceNumber LastAMANSequenceNumberFromStart AMANFirstSequenceNumberFromStart ActualOffBlockTime ActualTimeAtRunwayEntry ActualStartTakeOffRollTime ActualTakeOffTime MinDurationBeforeDeparture MinDurationAfterArrival MinDurationInLongTerm TimeDurationRandom UsedVariation LastCheckBeforeTakeOffDuration EstimatedTimeAtIAF LastAMANPlannedTimeAtIAF TotalDistance DurationTillNextFlightPlanDeparture LatestTimeAtDepartureGate InitialEnRouteDelay SpeedIndex BMTTrajectoryPredictionErrors ",
+        "#LineCount=5",
+        "#WaypointList[Waypoint;RFL;ETO]",
+        "#RouteProfile[Waypoint;EarliestTime;Time;LatestTime;Altitude;ETOWithoutTC;FuelBurned;FLRestriction;PubTC;PubTCTimeStamp;LegFLRestriction]",
+        "#AirspaceProfile[Airspace;EarliestEntryTime;EntryTime;LatestEntryTime;EntryLocation;EntryAltitude;FuelBurnedAtEntry;ExitTime;ExitLocation;ExitAltitude;FuelBurnedAtExit;EntryTimeWithoutTC;PubTC;PubTCTimeStamp]",
+        "#MergedProfile[2D Location]",
+        "#ARESList[Airspace;WaypointBefore;WaypointAfter]"
+      ],
+      "source_sha256": "3b9cc2a8dba9db29d476cbe17e46a1b6df27ad6f91556cc1f2c38c0e6fe7532d"
+    },
+    "Airport": {
+      "comments": [
+        "#Header:airport-version1.0",
+        "#ICAOID IATAID Name CityName CountryName GMTOffSet 2DLocation Altitude MagneticDeviation MilitaryID DisableGround DefaultTaxiingDuration TIS SimulateJetWays GeneratedICAOID Designator ExternalUID",
+        "#LineCount=3"
+      ],
+      "source_sha256": "4f858dc89be014cb08b433ed6914d9c51eb5167df5a1629f737431a6141e7277"
+    },
+    "Runway": {
+      "comments": [
+        "#Header:runway-version1.0",
+        "#ID Name Threshold BaseRunway Airport DepartureAircraftCondition ArrivalAircraftCondition DepartureFlightPlanCondition ArrivalFlightPlanCondition RunwayUsage OuterMarkerDistance DefaultArrivalSeparationDistance DefaultArrivalSeparationDuration DefaultArrivalRate DefaultArrivalSeparationDistanceList HeightAboveThreshold DurationInTakeOffAircraftList DurationInTouchedDownAircraftList ArrivalGapGroupCount ManualSequence EstimatedCrossingTimeDurationList SecondThresholdDistance SecondThresholdCondition SecondThresholdSeparation MissApproachCheckDistance SamePhysicalRunwayList AllowChangingSIDAtRunwayEntryMode AllowChangingSIDAtRunwayEntryGainThreshold ExternalUID LineUpAsLateAsPossible RunwayMovementDetectionPolygon",
+        "#LineCount=2",
+        "#EstimatedCrossingTimeDurationList[AircraftCondition;TimeDuration]"
+      ],
+      "source_sha256": "a0ac0397bf5616923a00cafe1a51461d1e467e81c9ae6548c5563397e589d93e"
+    },
+    "SID": {
+      "comments": [
+        "#Header:sid-version1.0",
+        "#ID Name Active Configuration Airport RunwayList SIDLegList DepartureFix RNAV AircraftCondition FlightPlanCondition",
+        "#LineCount=1"
+      ],
+      "source_sha256": "c146081cf9cf804175ba8bc1e89a1e5e029f945e8ddcf6d5fedbc2aad45a3973"
+    },
+    "ApproachLeg": {
+      "comments": [
+        "#Header:approachleg-version1.0",
+        "#ID Active AircraftCondition FlightPlanCondition ProfileGenerationFlightPlanCondition AircraftCountWaypoint ToRunway GlideSlopeRoundingValue ToLegList WaypointList KeepOrder DescendRateThresholdForTOD InitialMinLocalSeparationDistance LocalSeparationDistanceTolerance DecisionPointDistance DecisionPointPrecision DecisionPointToLegChoice ShortCutToFinal",
+        "#LineCount=1",
+        "#ToLegList[ToApproachLeg;Manoeuvre;FromTransitionWPT;ToTransitionWPT;Margin Percentage;Aircraft Condition;FlightPlan Condition;Dependencies;StepStretchingCount;InitialStretchingHeading;BaseHeading;ApproachHeading;InterceptionHeading;Recursive;FromLegUsage;Penalty;TurnAtWaypointOnly]",
+        "#WaypointList[Waypoint;Min Altitude,Max Altitude;Min Speed,Max Speed;Norm Altitude]"
+      ],
+      "source_sha256": "533da39a7b213bee9f0ee50804b3143dfa5a34dc06c0a7f2a0026ffdd7ad3a9d"
+    },
+    "Routing": {
+      "comments": [
+        "#Header:routing-version1.0",
+        "#ID Structure ",
+        "#LineCount=5"
+      ],
+      "source_sha256": "089b768e32186465579f54e7b973813dc0359cf524c1ed4cd452a8686168aca8"
+    },
+    "Waypoint": {
+      "comments": [
+        "#Header:waypoint-version1.0",
+        "#ID DisplayName 2DLocation WPTType Airport Comment UserEditable AreaCode TMAExitAirportList TMAEntryAirportList ExternalUID",
+        "#LineCount=18"
+      ],
+      "source_sha256": "cb3ba6c6beed3d8e8e0742ab73e5b676469cab7f2576bc2542b97509cd433328"
+    },
+    "Trajectory": {
+      "comments": [
+        "#Header:trajectory-version2.0",
+        "#Active ID Aircraft AircraftType AircraftTypeAsString CallSign Registration OriginInfo DepartureRunway DestinationInfo ArrivalRunway FlightPlan DefaultRFL BeginTime EndTime IAF TimeAtIAF LiftOffTime TouchDownTime SID DepartureFix TimeAtDF DepartureParkingPosition OffBlockTime DepartureTaxiwaySegmentList DepartureTaxiwayPointList DepartureRunwayEntry DepartureRunwayEntryTime ArrivalParkingPosition InBlockTime ArrivalTaxiwaySegmentList ArrivalTaxiwayPointList ArrivalRunwayExit ArrivalRunwayExitTime RouteProfile Comment RunwayDelay VariantID VariantConfiguration Profile",
+        "#LineCount=5         ",
+        "#TrajectoryCustomFeatures[Altitude 2DLocation Heading IAS TAS GroundSpeed TurnRate RateOfClimb TotalFuelBurned][FlightPlanPhase][AircraftState][BlockingAircraftRegistration][BlockingInfo][Controlled][EnRouteTimeToLoseOrGain][TMATimeToLoseOrGain][EnRouteTargetTimeIsInThePast][TMATargetTimeIsInThePast][TCNegotiationStatus][CurrentSectorBlockID][CurrentATCSectorID][CurrentRadarControllerID][CurrentElementaryAirspaceID][CurrentApproachLegID][IsInRealConflict][IsInPotentialConflict][SequencingNumber][ArrivalSequenceNumber][ArrivalSequenceNumberFromStart][FirstArrivalSequenceNumber][FlightRule]",
+        "#RouteProfile[Waypoint;EarliestTime;Time;LatestTime;Altitude;ETOWithoutTC;FuelBurned;MaxFLRestriction;PubTC;PubTCTimeStamp;MaxLegFLRestriction;MinFLRestriction;MinLegFLRestriction;IgnoreRFLToWaypoint;MinSpeedRestriction;MaxSpeedRestriction;MinLegSpeedRestriction;MaxLegSpeedRestriction;VerticalSpeed;VerticalSpeedAltiude;StayDuration]"
+      ],
+      "source_sha256": "aa7de3464442c7036ac19dc6a5f3ea32672b774d63bfa454bb89d2bbdfa0f235"
+    }
+  }
+}

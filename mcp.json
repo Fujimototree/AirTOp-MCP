@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "airtop": {
+      "type": "stdio",
+      "command": "${PLUGIN_ROOT}/.venv/Scripts/python.exe",
+      "args": ["-u", "${PLUGIN_ROOT}/server.py", "--config", "${PLUGIN_ROOT}/config.local.json"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

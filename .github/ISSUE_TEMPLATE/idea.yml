@@ -1,0 +1,11 @@
+name: 共创与建议 · Proposal
+description: 认领改进方向、分享脱敏用例或提出新需求
+title: "[Idea] "
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 想解决什么问题？
+      description: 描述一个使用场景、希望得到的结果，以及可以怎样验证。欢迎补充你愿意参与的部分。
+    validations:
+      required: true

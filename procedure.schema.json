@@ -1,0 +1,603 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "airport_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "effective_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "historical_chart_analysis",
+        "synthetic_study",
+        "normal_arrival_study",
+        "full_procedure"
+      ]
+    },
+    "magnetic_variation_deg_east": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -180,
+      "maximum": 180
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "basis": {
+            "enum": [
+              "chart_visual",
+              "published_coding",
+              "synthetic"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "bbox",
+          "basis",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fixes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "fly_type": {
+            "enum": [
+              "fly_by",
+              "fly_over",
+              "unknown"
+            ]
+          },
+          "coordinate": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lon": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "datum": {
+                    "const": "WGS84"
+                  },
+                  "origin": {
+                    "enum": [
+                      "published",
+                      "synthetic",
+                      "image_estimate"
+                    ]
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lon",
+                  "datum",
+                  "origin"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "roles",
+          "fly_type",
+          "coordinate",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "legs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_fix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to_fix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path_terminator": {
+            "enum": [
+              "IF",
+              "TF",
+              "CF",
+              "DF",
+              "CA",
+              "VA",
+              "RF",
+              "AF",
+              "VM",
+              "FM",
+              "HA",
+              "HF",
+              "HM",
+              "UNKNOWN"
+            ]
+          },
+          "encoding_basis": {
+            "enum": [
+              "published_coding",
+              "chart_inference",
+              "synthetic"
+            ]
+          },
+          "course": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMaximum": 360
+                  },
+                  "reference": {
+                    "enum": [
+                      "MAGNETIC",
+                      "TRUE",
+                      "HEADING"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "reference"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "enum": [
+                      "m",
+                      "ft",
+                      "FL",
+                      "kt",
+                      "km/h",
+                      "km",
+                      "NM"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "turn": {
+            "enum": [
+              "left",
+              "right",
+              "none",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "termination_altitude": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "m",
+                  "ft",
+                  "FL"
+                ]
+              },
+              "reference": {
+                "enum": [
+                  "MSL",
+                  "AGL",
+                  "STD"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "unit",
+              "reference"
+            ],
+            "additionalProperties": false
+          },
+          "vertical_angle_deg": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "id",
+          "from_fix",
+          "to_fix",
+          "path_terminator",
+          "encoding_basis",
+          "course",
+          "distance",
+          "turn",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "enum": [
+              "arrival",
+              "approach",
+              "departure",
+              "missed",
+              "holding"
+            ]
+          },
+          "leg_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "phase",
+          "leg_ids",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fix_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "altitude",
+              "speed"
+            ]
+          },
+          "relation": {
+            "enum": [
+              "AT",
+              "AT_OR_ABOVE",
+              "AT_OR_BELOW",
+              "BETWEEN",
+              "ATC",
+              "NOMINAL"
+            ]
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "enum": [
+                      "m",
+                      "ft",
+                      "FL",
+                      "kt",
+                      "km/h",
+                      "km",
+                      "NM"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "enum": [
+                      "m",
+                      "ft",
+                      "FL",
+                      "kt",
+                      "km/h",
+                      "km",
+                      "NM"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "reference": {
+            "enum": [
+              "MSL",
+              "AGL",
+              "STD",
+              "IAS",
+              "GS",
+              "TAS"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "display_equivalent": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "m",
+                  "ft",
+                  "FL",
+                  "kt",
+                  "km/h",
+                  "km",
+                  "NM"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "fix_id",
+          "kind",
+          "relation",
+          "lower",
+          "upper",
+          "reference",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "operational_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "minima",
+              "temperature",
+              "airspace",
+              "holding",
+              "missed",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "final_alignment_offset_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "airport_id",
+    "source_id",
+    "effective_date",
+    "purpose",
+    "magnetic_variation_deg_east",
+    "evidence",
+    "fixes",
+    "legs",
+    "routes",
+    "constraints",
+    "operational_notes",
+    "unresolved"
+  ],
+  "additionalProperties": false
+}

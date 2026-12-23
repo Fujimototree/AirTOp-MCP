@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "airtop-mcp",
+  "version": "0.3.0",
+  "description": "Local AirTOp modeling, traffic scenario runs and evidence-based evaluation, with a relocatable Windows setup.",
+  "author": {
+    "name": "Local AirTOp workflow"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AirTOp 建模与流量实验",
+        "shortDescription": "机场空域建模、流量批跑与评估",
+        "longDescription": "Build study airports, airspace and normal approach networks, preview and apply traffic inputs, run serial demand scenarios and compare observed events on AirTOp B5. Inspect B54 schemas and perform supported offline edits. Local Windows setup and conversation workflows are included.",
+        "capabilities": [],
+        "defaultPrompt": "检查我的 AirTOp 环境和项目，根据我给出的机场与航班资料建模，验证进近接续并比较不同流量下的实际起降。"
+      }
+    }
+  }
+}

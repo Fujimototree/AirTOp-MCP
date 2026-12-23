@@ -1,0 +1,15 @@
+[
+  {
+    "raw": "SYN_LEG_0,None,,,,,,,,,,,,false,BeginToEnd,,,,SYN_LEG_1,None,,,,,,,,,,,,false,BeginToEnd,,,",
+    "target_indices": [
+      [
+        0,
+        "SYN_LEG_0"
+      ],
+      [
+        18,
+        "SYN_LEG_1"
+      ]
+    ]
+  }
+]
